@@ -1,7 +1,7 @@
 virglrenderer-android: fix hangs and leaked server processes on fence waits
 
-virgl_test_server forks one process per client. On a Huawei MatePad
-(Maleoon 920 GPU) the first GPU wait of any client (glFinish, buffer map)
+virgl_test_server forks one process per client. On a Huawei
+Maleoon 920 GPU the first GPU wait of any client (glFinish, buffer map)
 never finishes, and when the client then quits or is killed, its server
 process never exits and keeps a GL context and 25-40 MB:
 
